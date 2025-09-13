@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PanchSetu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-body">
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>PanchSetu</span>
+            </div>
+            <p class="tagline">Digital Bridge for Panchakarma Therapy</p>
+        </div>
+
+        <!-- Login Form Container -->
+        <div class="login-form-container">
+            <!-- Role Selection -->
+            <div class="role-selection">
+                <h2>Choose Your Portal</h2>
+                <div class="role-tabs">
+                    <button class="role-tab active" data-role="patient">
+                        <i class="fas fa-user"></i>
+                        <span>Patient</span>
+                        <small>Book appointments & track progress</small>
+                    </button>
+                    <button class="role-tab" data-role="doctor">
+                        <i class="fas fa-user-md"></i>
+                        <span>Doctor</span>
+                        <small>Manage patients & consultations</small>
+                    </button>
+                    <button class="role-tab" data-role="therapist">
+                        <i class="fas fa-hands"></i>
+                        <span>Therapist</span>
+                        <small>Schedule sessions & track therapy</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login Forms -->
+            <div class="login-forms">
+                <!-- Patient Login -->
+                <div class="login-form active" id="patient-login">
+                    <div class="form-header">
+                        <h3><i class="fas fa-user"></i> Patient Portal</h3>
+                        <p>Access your therapy progress and appointments</p>
+                    </div>
+                    <form class="auth-form" id="patientForm">
+                        <div class="form-group">
+                            <label for="patientEmail">Email Address</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="patientEmail" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientPassword">Password</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="patientPassword" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('patientPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="remember">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-login">
+                            <span class="btn-text">Sign In</span>
+                            <div class="btn-loader">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                        <div class="form-footer">
+                            <p>Don't have an account? <a href="#" class="register-link">Register here</a></p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Doctor Login -->
+                <div class="login-form" id="doctor-login">
+                    <div class="form-header">
+                        <h3><i class="fas fa-user-md"></i> Doctor Portal</h3>
+                        <p>Manage your patients and consultations</p>
+                    </div>
+                    <form class="auth-form" id="doctorForm">
+                        <div class="form-group">
+                            <label for="doctorEmail">Professional Email</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="doctorEmail" name="email" placeholder="Enter your professional email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorPassword">Password</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="doctorPassword" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('doctorPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorLicense">License Number</label>
+                            <div class="input-group">
+                                <i class="fas fa-certificate"></i>
+                                <input type="text" id="doctorLicense" name="license" placeholder="Enter your license number" required>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="remember">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-login">
+                            <span class="btn-text">Sign In</span>
+                            <div class="btn-loader">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                        <div class="form-footer">
+                            <p>New doctor? <a href="#" class="register-link">Request access</a></p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Therapist Login -->
+                <div class="login-form" id="therapist-login">
+                    <div class="form-header">
+                        <h3><i class="fas fa-hands"></i> Therapist Portal</h3>
+                        <p>Manage your therapy sessions and patients</p>
+                    </div>
+                    <form class="auth-form" id="therapistForm">
+                        <div class="form-group">
+                            <label for="therapistEmail">Email Address</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="therapistEmail" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="therapistPassword">Password</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="therapistPassword" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('therapistPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="therapistId">Therapist ID</label>
+                            <div class="input-group">
+                                <i class="fas fa-id-badge"></i>
+                                <input type="text" id="therapistId" name="therapistId" placeholder="Enter your therapist ID" required>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="remember">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-login">
+                            <span class="btn-text">Sign In</span>
+                            <div class="btn-loader">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                        <div class="form-footer">
+                            <p>New therapist? <a href="#" class="register-link">Apply here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Credentials -->
+        <div class="demo-credentials">
+            <h4>Demo Credentials</h4>
+            <div class="demo-tabs">
+                <button class="demo-tab active" data-demo="patient">Patient</button>
+                <button class="demo-tab" data-demo="doctor">Doctor</button>
+                <button class="demo-tab" data-demo="therapist">Therapist</button>
+            </div>
+            <div class="demo-content">
+                <div class="demo-info active" id="patient-demo">
+                    <p><strong>Email:</strong> patient@panchsetu.com</p>
+                    <p><strong>Password:</strong> patient123</p>
+                </div>
+                <div class="demo-info" id="doctor-demo">
+                    <p><strong>Email:</strong> doctor@panchsetu.com</p>
+                    <p><strong>Password:</strong> doctor123</p>
+                    <p><strong>License:</strong> AYUR123456</p>
+                </div>
+                <div class="demo-info" id="therapist-demo">
+                    <p><strong>Email:</strong> therapist@panchsetu.com</p>
+                    <p><strong>Password:</strong> therapist123</p>
+                    <p><strong>Therapist ID:</strong> TH001</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="back-to-home">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Login Successful!</h3>
+            </div>
+            <div class="modal-body">
+                <p id="welcomeMessage">Welcome back!</p>
+                <p>Redirecting to your dashboard...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

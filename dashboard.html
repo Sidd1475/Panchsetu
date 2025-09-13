@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PanchSetu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>PanchSetu</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="scheduling.html">Schedule</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="#" class="btn-logout" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-details">
+                        <h1 id="userName">Welcome, Patient</h1>
+                        <p id="userRole">Patient Dashboard</p>
+                    </div>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn-action" id="quickBook">
+                        <i class="fas fa-calendar-plus"></i>
+                        Quick Book
+                    </button>
+                    <button class="btn-action" id="viewProgress">
+                        <i class="fas fa-chart-line"></i>
+                        View Progress
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role Selection -->
+    <section class="role-selection">
+        <div class="container">
+            <div class="role-tabs">
+                <button class="role-tab active" data-role="patient">
+                    <i class="fas fa-user"></i>
+                    <span>Patient</span>
+                </button>
+                <button class="role-tab" data-role="doctor">
+                    <i class="fas fa-user-md"></i>
+                    <span>Doctor</span>
+                </button>
+                <button class="role-tab" data-role="therapist">
+                    <i class="fas fa-hands"></i>
+                    <span>Therapist</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-content">
+        <div class="container">
+            <!-- Patient Dashboard -->
+            <div class="dashboard-panel active" id="patient-dashboard">
+                <div class="dashboard-grid">
+                    <!-- Upcoming Sessions -->
+                    <div class="dashboard-card large">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-alt"></i> Upcoming Sessions</h3>
+                            <button class="btn-small">View All</button>
+                        </div>
+                        <div class="card-content">
+                            <div class="session-list">
+                                <div class="session-item">
+                                    <div class="session-time">
+                                        <span class="time">10:00 AM</span>
+                                        <span class="date">Today</span>
+                                    </div>
+                                    <div class="session-details">
+                                        <h4>Abhyanga Therapy</h4>
+                                        <p>Dr. Rajesh Sharma</p>
+                                        <span class="status confirmed">Confirmed</span>
+                                    </div>
+                                    <div class="session-actions">
+                                        <button class="btn-icon" title="Join Session">
+                                            <i class="fas fa-video"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Reschedule">
+                                            <i class="fas fa-clock"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="session-item">
+                                    <div class="session-time">
+                                        <span class="time">2:00 PM</span>
+                                        <span class="date">Tomorrow</span>
+                                    </div>
+                                    <div class="session-details">
+                                        <h4>Shirodhara</h4>
+                                        <p>Therapist Meera Singh</p>
+                                        <span class="status pending">Pending</span>
+                                    </div>
+                                    <div class="session-actions">
+                                        <button class="btn-icon" title="Join Session">
+                                            <i class="fas fa-video"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Reschedule">
+                                            <i class="fas fa-clock"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Overview -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Progress Overview</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="progress-circle">
+                                <div class="circle-progress" data-progress="75">
+                                    <span class="progress-text">75%</span>
+                                </div>
+                            </div>
+                            <div class="progress-stats">
+                                <div class="stat">
+                                    <span class="stat-value">12</span>
+                                    <span class="stat-label">Sessions Completed</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">4</span>
+                                    <span class="stat-label">Remaining</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Care Reminders -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bell"></i> Care Reminders</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="reminder-list">
+                                <div class="reminder-item">
+                                    <div class="reminder-icon">
+                                        <i class="fas fa-pills"></i>
+                                    </div>
+                                    <div class="reminder-details">
+                                        <h4>Take Morning Medicine</h4>
+                                        <p>Ashwagandha - 1 tablet</p>
+                                        <span class="reminder-time">8:00 AM</span>
+                                    </div>
+                                    <button class="btn-check">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                                <div class="reminder-item">
+                                    <div class="reminder-icon">
+                                        <i class="fas fa-utensils"></i>
+                                    </div>
+                                    <div class="reminder-details">
+                                        <h4>Dietary Guidelines</h4>
+                                        <p>Light vegetarian meal</p>
+                                        <span class="reminder-time">12:00 PM</span>
+                                    </div>
+                                    <button class="btn-check">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Feedback -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-comments"></i> Recent Feedback</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="feedback-item">
+                                <div class="feedback-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="rating-text">Excellent</span>
+                                </div>
+                                <p class="feedback-text">"The Abhyanga session was very relaxing and therapeutic. Dr. Sharma was professional and attentive."</p>
+                                <span class="feedback-date">2 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Dashboard -->
+            <div class="dashboard-panel" id="doctor-dashboard">
+                <div class="dashboard-grid">
+                    <!-- Today's Appointments -->
+                    <div class="dashboard-card large">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-check"></i> Today's Appointments</h3>
+                            <button class="btn-small">View All</button>
+                        </div>
+                        <div class="card-content">
+                            <div class="appointment-list">
+                                <div class="appointment-item">
+                                    <div class="appointment-time">
+                                        <span class="time">9:00 AM</span>
+                                    </div>
+                                    <div class="appointment-details">
+                                        <h4>Patient Consultation</h4>
+                                        <p>John Doe - New Patient</p>
+                                        <span class="status confirmed">Confirmed</span>
+                                    </div>
+                                    <div class="appointment-actions">
+                                        <button class="btn-primary">Start Session</button>
+                                    </div>
+                                </div>
+                                <div class="appointment-item">
+                                    <div class="appointment-time">
+                                        <span class="time">11:00 AM</span>
+                                    </div>
+                                    <div class="appointment-details">
+                                        <h4>Follow-up Consultation</h4>
+                                        <p>Jane Smith - Returning Patient</p>
+                                        <span class="status confirmed">Confirmed</span>
+                                    </div>
+                                    <div class="appointment-actions">
+                                        <button class="btn-primary">Start Session</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient Statistics -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-users"></i> Patient Statistics</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-value">25</span>
+                                    <span class="stat-label">Active Patients</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">8</span>
+                                    <span class="stat-label">New This Month</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">92%</span>
+                                    <span class="stat-label">Satisfaction Rate</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">156</span>
+                                    <span class="stat-label">Total Sessions</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Therapy Analytics -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-bar"></i> Therapy Analytics</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="analytics-chart">
+                                <div class="chart-bar">
+                                    <div class="bar-label">Abhyanga</div>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 85%"></div>
+                                    </div>
+                                    <div class="bar-value">85%</div>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar-label">Shirodhara</div>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 70%"></div>
+                                    </div>
+                                    <div class="bar-value">70%</div>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar-label">Panchakarma</div>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 60%"></div>
+                                    </div>
+                                    <div class="bar-value">60%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Patient Feedback -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-star"></i> Recent Feedback</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="feedback-list">
+                                <div class="feedback-item">
+                                    <div class="feedback-header">
+                                        <span class="patient-name">John Doe</span>
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <p class="feedback-text">"Excellent consultation and treatment plan."</p>
+                                </div>
+                                <div class="feedback-item">
+                                    <div class="feedback-header">
+                                        <span class="patient-name">Jane Smith</span>
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <p class="feedback-text">"Very professional and knowledgeable."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Therapist Dashboard -->
+            <div class="dashboard-panel" id="therapist-dashboard">
+                <div class="dashboard-grid">
+                    <!-- Today's Schedule -->
+                    <div class="dashboard-card large">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-day"></i> Today's Schedule</h3>
+                            <button class="btn-small">View All</button>
+                        </div>
+                        <div class="card-content">
+                            <div class="schedule-list">
+                                <div class="schedule-item">
+                                    <div class="schedule-time">
+                                        <span class="time">10:00 AM</span>
+                                        <span class="duration">90 min</span>
+                                    </div>
+                                    <div class="schedule-details">
+                                        <h4>Abhyanga Therapy</h4>
+                                        <p>Room 1 - Patient: John Doe</p>
+                                        <span class="status confirmed">Confirmed</span>
+                                    </div>
+                                    <div class="schedule-actions">
+                                        <button class="btn-primary">Start Session</button>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">
+                                        <span class="time">2:00 PM</span>
+                                        <span class="duration">60 min</span>
+                                    </div>
+                                    <div class="schedule-details">
+                                        <h4>Shirodhara</h4>
+                                        <p>Room 2 - Patient: Jane Smith</p>
+                                        <span class="status confirmed">Confirmed</span>
+                                    </div>
+                                    <div class="schedule-actions">
+                                        <button class="btn-primary">Start Session</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Session Notes -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-sticky-note"></i> Session Notes</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="notes-preview">
+                                <div class="note-item">
+                                    <h4>Recent Session</h4>
+                                    <p>Patient showed good response to Abhyanga therapy. Recommended to continue for 2 more sessions.</p>
+                                    <span class="note-date">Yesterday</span>
+                                </div>
+                                <button class="btn-small">Add New Note</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient Feedback -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-heart"></i> Patient Feedback</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="feedback-summary">
+                                <div class="rating-overview">
+                                    <span class="average-rating">4.8</span>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="rating-count">Based on 24 reviews</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Metrics -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-trophy"></i> Performance</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="metrics-grid">
+                                <div class="metric-item">
+                                    <span class="metric-value">48</span>
+                                    <span class="metric-label">Sessions This Month</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">96%</span>
+                                    <span class="metric-label">On-time Rate</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">4.8</span>
+                                    <span class="metric-label">Average Rating</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">12</span>
+                                    <span class="metric-label">New Patients</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>PanchSetu</span>
+                    </div>
+                    <p>Digital bridge for Panchakarma therapy management, connecting patients, doctors, and therapists on one platform.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="scheduling.html">Schedule</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><a href="scheduling.html">Scheduling</a></li>
+                        <li><a href="#">Progress Tracking</a></li>
+                        <li><a href="#">Care Reminders</a></li>
+                        <li><a href="#">Feedback System</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PanchSetu. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
